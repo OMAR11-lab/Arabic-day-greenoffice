@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيادة فصيحة | اليوم العالمي للغة العربية - كلية طب الأسنان</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo for clean Arabic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            DEFAULT: '#589333',
+                            light: '#6EA846',
+                            soft: '#F2F7EE',
+                            border: '#CFE1C2',
+                            dark: '#3D6822'
+                        },
+                        charcoal: '#1A1A1A'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #FFFFFF;
+            color: #1A1A1A;
+            overflow-x: hidden;
+        }
+
+        /* Subtle geometric background pattern */
+        .bg-pattern {
+            background-image: radial-gradient(#589333 0.6px, transparent 0.6px);
+            background-size: 28px 28px;
+            background-color: #FFFFFF;
+        }
+
+        /* Smooth Screen & Card Transitions */
+        .screen {
+            display: none;
+            animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Smooth reveal animation for answers */
+        .reveal-box {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease, margin-top 0.4s ease;
+        }
+
+        .reveal-box.open {
+            max-height: 800px;
+            opacity: 1;
+            margin-top: 1.5rem;
+        }
+
+        /* Premium Card Shadow & Hover */
+        .premium-card {
+            background: #FFFFFF;
+            border: 1px solid #EAEAEA;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .premium-card:hover {
+            border-color: #589333;
+            box-shadow: 0 20px 40px -12px rgba(88, 147, 51, 0.16);
+            transform: translateY(-4px);
+        }
+
+        /* Green Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #3D6822 0%, #6EA846 50%, #589333 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Button Styling */
+        .btn-gold {
+            background: linear-gradient(135deg, #589333 0%, #6EA846 100%);
+            color: #FFFFFF;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 14px rgba(88, 147, 51, 0.28);
+        }
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #3D6822 0%, #589333 100%);
+            box-shadow: 0 6px 20px rgba(88, 147, 51, 0.38);
+            transform: translateY(-1px);
+        }
+        .btn-gold:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-pattern selection:bg-gold-soft selection:text-gold-dark">
+
+    <!-- Top Navigation Bar (Minimalist) -->
+    <header class="w-full border-b border-gray-100 bg-white/90 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand / Home Link -->
+            <button onclick="goHome()" class="flex items-center gap-3 group focus:outline-none">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-black border border-gold-border overflow-hidden flex items-center justify-center shadow-sm group-hover:border-gold transition-colors">
+                    <img src="new green office logo11.jpg" alt="Green Office Logo - Faculty of Dentistry Cairo University" class="w-full h-full object-cover">
+                </div>
+                <div class="text-right">
+                    <span class="block text-sm sm:text-base font-extrabold text-charcoal tracking-tight leading-none">عيادة فصيحة</span>
+                    <span class="block text-[11px] sm:text-xs font-medium text-gold mt-1">Green Office • طب الأسنان جامعة القاهرة</span>
+                </div>
+            </button>
+
+            <!-- Date Badge -->
+            <div class="flex items-center gap-2">
+                <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-gold-soft border border-gold-border text-gold-dark text-xs font-bold">
+                    ١٨ ديسمبر • كلية طب الأسنان جامعة القاهرة
+                </span>
+                <button id="top-home-btn" onclick="goHome()" class="hidden px-4 py-2 rounded-xl border border-gray-200 text-charcoal text-xs sm:text-sm font-bold hover:border-gold hover:text-gold transition-colors items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    الرئيسية
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col justify-center">
+
+        <!-- ========================================== -->
+        <!-- SCREEN 1: MAIN HOME SCREEN                 -->
+        <!-- ========================================== -->
+        <section id="home-screen" class="screen active">
+            <!-- Hero Header -->
+            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+                <div class="mb-6 flex justify-center">
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-black border-2 border-gold-border shadow-md overflow-hidden flex items-center justify-center">
+                        <img src="new green office logo11.jpg" alt="Green Office Logo - Faculty of Dentistry Cairo University" class="w-full h-full object-contain p-1.5">
+                    </div>
+                </div>
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-soft border border-gold-border text-gold-dark text-xs sm:text-sm font-bold mb-6">
+                    <span>احتفالية اليوم العالمي للغة العربية</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                    <span>Green Office - كلية طب الأسنان جامعة القاهرة</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-charcoal leading-tight mb-5 tracking-tight">
+                    عيادة <span class="text-gold-gradient">فصيحة</span>
+                </h1>
+                <p class="text-base sm:text-xl text-gray-600 font-medium leading-relaxed">
+                    لغتنا العربية في خدمة المريض.. اختبر مهاراتك في ترجمة المصطلحات، وشرح الحالات الإكلينيكية، والتعرف على أشهر أمراض العيادات في مصر.
+                </p>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-8 rounded-full"></div>
+            </div>
+
+            <!-- 3 Interactive Game Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                
+                <!-- Card 1: Terminology Challenge -->
+                <button onclick="startGame(1)" class="premium-card rounded-3xl p-7 sm:p-8 text-right flex flex-col justify-between group focus:outline-none">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="w-14 h-14 rounded-2xl bg-gold-soft border border-gold-border text-gold flex items-center justify-center group-hover:bg-gold group-hover:text-white transition-colors">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                                </svg>
+                            </span>
+                            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-gray-100 text-gray-600 group-hover:bg-gold-soft group-hover:text-gold-dark transition-colors">
+                                ٢٤ مصطلحاً
+                            </span>
+                        </div>
+                        <span class="text-xs font-bold text-gold block mb-1">اللعبة الأولى</span>
+                        <h2 class="text-2xl font-extrabold text-charcoal mb-3 group-hover:text-gold-dark transition-colors">تحدي المصطلحات</h2>
+                        <p class="text-sm text-gray-500 leading-relaxed font-medium">
+                            نستعرض المصطلح الطبي بالإنجليزية، والمطلوب منك تقديم المقابل الدقيق له باللغة العربية الفصحى مع إمكانية إظهار الإجابة وملاحظة مبسطة.
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-4 border-t border-gray-100 flex items-center justify-between text-charcoal font-bold text-sm group-hover:text-gold transition-colors">
+                        <span>ابدأ التحدي</span>
+                        <svg class="w-5 h-5 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                        </svg>
+                    </div>
+                </button>
+
+                <!-- Card 2: Patient in the Clinic -->
+                <button onclick="startGame(2)" class="premium-card rounded-3xl p-7 sm:p-8 text-right flex flex-col justify-between group focus:outline-none">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="w-14 h-14 rounded-2xl bg-gold-soft border border-gold-border text-gold flex items-center justify-center group-hover:bg-gold group-hover:text-white transition-colors">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/>
+                                </svg>
+                            </span>
+                            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-gray-100 text-gray-600 group-hover:bg-gold-soft group-hover:text-gold-dark transition-colors">
+                                ١٤ حالة إكلينيكية
+                            </span>
+                        </div>
+                        <span class="text-xs font-bold text-gold block mb-1">اللعبة الثانية</span>
+                        <h2 class="text-2xl font-extrabold text-charcoal mb-3 group-hover:text-gold-dark transition-colors">المريض في العيادة</h2>
+                        <p class="text-sm text-gray-500 leading-relaxed font-medium">
+                            اشرح الحالة وأعراضها وخطوات العلاج للمريض بلغة عربية بسيطة ومطمئنة خلال ٤٥ ثانية، ثم قارن إجابتك بنموذج الشرح المثالي.
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-4 border-t border-gray-100 flex items-center justify-between text-charcoal font-bold text-sm group-hover:text-gold transition-colors">
+                        <span>ابدأ المحاكاة</span>
+                        <svg class="w-5 h-5 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                        </svg>
+                    </div>
+                </button>
+
+                <!-- Card 3: Common Diseases in Egypt -->
+                <button onclick="startGame(3)" class="premium-card rounded-3xl p-7 sm:p-8 text-right flex flex-col justify-between group focus:outline-none">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="w-14 h-14 rounded-2xl bg-gold-soft border border-gold-border text-gold flex items-center justify-center group-hover:bg-gold group-hover:text-white transition-colors">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                            </span>
+                            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-gray-100 text-gray-600 group-hover:bg-gold-soft group-hover:text-gold-dark transition-colors">
+                                ٣٢ مرضاً شائعاً
+                            </span>
+                        </div>
+                        <span class="text-xs font-bold text-gold block mb-1">اللعبة الثالثة</span>
+                        <h2 class="text-2xl font-extrabold text-charcoal mb-3 group-hover:text-gold-dark transition-colors">أشهر أمراض العيادات</h2>
+                        <p class="text-sm text-gray-500 leading-relaxed font-medium">
+                            تركز على أكثر أمراض الفم والأسنان والأمراض العامة انتشاراً في العيادات المصرية؛ تعرف على الاسم العربي الفصيح والمسمى المتداول بين المرضى.
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-4 border-t border-gray-100 flex items-center justify-between text-charcoal font-bold text-sm group-hover:text-gold transition-colors">
+                        <span>ابدأ التحدي</span>
+                        <svg class="w-5 h-5 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                        </svg>
+                    </div>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SCREEN 2: GAME 1 - TERMINOLOGY             -->
+        <!-- ========================================== -->
+        <section id="game1-screen" class="screen">
+            <div class="max-w-3xl mx-auto">
+                <!-- Game Header & Progress -->
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold text-gold block">اللعبة الأولى</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-charcoal">تحدي المصطلحات</h2>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="g1-progress" class="px-4 py-1.5 rounded-full bg-gold-soft border border-gold-border text-gold-dark font-extrabold text-sm">
+                            1 / 24
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden mb-8">
+                    <div id="g1-progress-bar" class="h-full bg-gold transition-all duration-300 rounded-full" style="width: 8.33%;"></div>
+                </div>
+
+                <!-- Flashcard Container -->
+                <div class="bg-white border border-gray-200 rounded-3xl p-8 sm:p-12 shadow-sm text-center relative overflow-hidden">
+                    <!-- Decorative Top Line -->
+                    <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-gold-light via-gold to-gold-dark"></div>
+                    
+                    <span class="inline-block text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">
+                        المصطلح بالإنجليزية
+                    </span>
+                    <h3 id="g1-en" dir="ltr" class="text-3xl sm:text-5xl font-black text-charcoal tracking-tight mb-8">
+                        Scaling and Root Planing
+                    </h3>
+
+                    <!-- Reveal Button -->
+                    <button id="g1-reveal-btn" onclick="revealAnswer(1)" class="btn-gold px-8 py-3.5 rounded-2xl font-bold text-base inline-flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                        <span>إظهار الإجابة بالعربية</span>
+                    </button>
+
+                    <!-- Answer Area -->
+                    <div id="g1-answer" class="reveal-box">
+                        <div class="p-6 sm:p-8 rounded-2xl bg-gold-soft border border-gold-border text-center">
+                            <span class="text-xs font-bold text-gold-dark block mb-2">المقابل باللغة العربية الفصحى</span>
+                            <p id="g1-ar" class="text-2xl sm:text-4xl font-black text-charcoal mb-3"></p>
+                            <div class="w-12 h-0.5 bg-gold/40 mx-auto my-3"></div>
+                            <p id="g1-note" class="text-sm sm:text-base text-gray-600 font-medium leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="flex items-center justify-between gap-3 mt-8">
+                    <button onclick="prevItem(1)" id="g1-prev" class="px-5 py-3 rounded-2xl border border-gray-200 bg-white text-charcoal font-bold text-sm sm:text-base hover:border-gold hover:text-gold transition-colors inline-flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                        السابق
+                    </button>
+
+                    <button onclick="goHome()" class="px-5 py-3 rounded-2xl text-gray-500 font-bold text-sm hover:text-charcoal transition-colors">
+                        العودة للرئيسية
+                    </button>
+
+                    <button onclick="nextItem(1)" id="g1-next" class="px-5 py-3 rounded-2xl bg-charcoal text-white font-bold text-sm sm:text-base hover:bg-gold transition-colors inline-flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                        التالي
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SCREEN 3: GAME 2 - PATIENT IN CLINIC       -->
+        <!-- ========================================== -->
+        <section id="game2-screen" class="screen">
+            <div class="max-w-3xl mx-auto">
+                <!-- Game Header & Progress -->
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold text-gold block">اللعبة الثانية</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-charcoal">المريض في العيادة</h2>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="g2-progress" class="px-4 py-1.5 rounded-full bg-gold-soft border border-gold-border text-gold-dark font-extrabold text-sm">
+                            1 / 14
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden mb-6">
+                    <div id="g2-progress-bar" class="h-full bg-gold transition-all duration-300 rounded-full" style="width: 12.5%;"></div>
+                </div>
+
+                <!-- Built-in 45s Countdown Timer Bar -->
+                <div class="bg-white border border-gray-200 rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-charcoal text-gold flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-gray-400 font-bold">مؤقت التحدي</span>
+                            <span id="timer-display" class="text-2xl font-black text-charcoal tabular-nums">00:45</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="timer-toggle-btn" onclick="toggleTimer()" class="px-5 py-2 rounded-xl bg-gold text-white font-bold text-sm hover:bg-gold-dark transition-colors">
+                            ابدأ المؤقت
+                        </button>
+                        <button onclick="resetTimer()" class="px-4 py-2 rounded-xl border border-gray-200 text-gray-600 font-bold text-sm hover:border-charcoal hover:text-charcoal transition-colors">
+                            إعادة ضبط
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Case Card Container -->
+                <div class="bg-white border border-gray-200 rounded-3xl p-7 sm:p-10 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-gold-light via-gold to-gold-dark"></div>
+                    
+                    <div class="text-center mb-6">
+                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">
+                            الحالة الإكلينيكية
+                        </span>
+                        <h3 id="g2-en" dir="ltr" class="text-3xl sm:text-4xl font-black text-charcoal tracking-tight mb-4">
+                            Acute Pulpitis
+                        </h3>
+                        <p class="inline-block bg-gray-50 border border-gray-100 text-gray-600 px-5 py-3 rounded-2xl text-sm sm:text-base font-medium leading-relaxed">
+                            المطلوب: اشرح للمريض بلغة عربية بسيطة ومطمئنة طبيعة هذه الحالة، وأعراضها، والإجراءات العلاجية التي سيمر بها.
+                        </p>
+                    </div>
+
+                    <div class="text-center">
+                        <button id="g2-reveal-btn" onclick="revealAnswer(2)" class="btn-gold px-8 py-3.5 rounded-2xl font-bold text-base inline-flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>إظهار نموذج الشرح المبسط</span>
+                        </button>
+                    </div>
+
+                    <!-- Model Explanation Answer -->
+                    <div id="g2-answer" class="reveal-box">
+                        <div class="space-y-4 text-right">
+                            <div class="p-5 rounded-2xl bg-gold-soft border border-gold-border">
+                                <span class="text-xs font-extrabold text-gold-dark block mb-1">اسم الحالة</span>
+                                <p id="g2-ar-title" class="text-xl font-black text-charcoal"></p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-gray-50 border border-gray-200">
+                                <span class="text-xs font-extrabold text-charcoal flex items-center gap-2 mb-2">
+                                    <span class="w-2 h-2 rounded-full bg-gold"></span>
+                                    إيه اللي عند حضرتك؟
+                                </span>
+                                <p id="g2-symptoms" class="text-sm sm:text-base text-gray-700 leading-relaxed font-medium"></p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-gray-50 border border-gray-200">
+                                <span class="text-xs font-extrabold text-charcoal flex items-center gap-2 mb-2">
+                                    <span class="w-2 h-2 rounded-full bg-gold"></span>
+                                    هنعمل إيه؟
+                                </span>
+                                <p id="g2-procedure" class="text-sm sm:text-base text-gray-700 leading-relaxed font-medium"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="flex items-center justify-between gap-3 mt-8">
+                    <button onclick="prevItem(2)" id="g2-prev" class="px-5 py-3 rounded-2xl border border-gray-200 bg-white text-charcoal font-bold text-sm sm:text-base hover:border-gold hover:text-gold transition-colors inline-flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                        السابق
+                    </button>
+
+                    <button onclick="goHome()" class="px-5 py-3 rounded-2xl text-gray-500 font-bold text-sm hover:text-charcoal transition-colors">
+                        العودة للرئيسية
+                    </button>
+
+                    <button onclick="nextItem(2)" id="g2-next" class="px-5 py-3 rounded-2xl bg-charcoal text-white font-bold text-sm sm:text-base hover:bg-gold transition-colors inline-flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                        التالي
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SCREEN 4: GAME 3 - DISEASES IN EGYPT       -->
+        <!-- ========================================== -->
+        <section id="game3-screen" class="screen">
+            <div class="max-w-3xl mx-auto">
+                <!-- Game Header & Progress -->
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold text-gold block">اللعبة الثالثة</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-charcoal">أشهر أمراض العيادات في مصر</h2>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="g3-progress" class="px-4 py-1.5 rounded-full bg-gold-soft border border-gold-border text-gold-dark font-extrabold text-sm">
+                            1 / 32
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden mb-8">
+                    <div id="g3-progress-bar" class="h-full bg-gold transition-all duration-300 rounded-full" style="width: 8.33%;"></div>
+                </div>
+
+                <!-- Disease Flashcard -->
+                <div class="bg-white border border-gray-200 rounded-3xl p-8 sm:p-12 shadow-sm text-center relative overflow-hidden">
+                    <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-gold-light via-gold to-gold-dark"></div>
+                    
+                    <span class="inline-block text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">
+                        اسم المرض بالإنجليزية
+                    </span>
+                    <h3 id="g3-en" dir="ltr" class="text-3xl sm:text-5xl font-black text-charcoal tracking-tight mb-8">
+                        Aphthous Ulcer
+                    </h3>
+
+                    <button id="g3-reveal-btn" onclick="revealAnswer(3)" class="btn-gold px-8 py-3.5 rounded-2xl font-bold text-base inline-flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                        <span>إظهار الاسم بالعربية</span>
+                    </button>
+
+                    <!-- Answer Area -->
+                    <div id="g3-answer" class="reveal-box">
+                        <div class="p-6 sm:p-8 rounded-2xl bg-gold-soft border border-gold-border text-center">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-center mb-4">
+                                <div class="bg-white/80 rounded-xl p-4 border border-gold-border/60">
+                                    <span class="text-xs font-bold text-gold-dark block mb-1">الاسم العربي السهل</span>
+                                    <p id="g3-ar-formal" class="text-xl sm:text-2xl font-black text-charcoal"></p>
+                                </div>
+                                <div class="bg-white/80 rounded-xl p-4 border border-gold-border/60">
+                                    <span class="text-xs font-bold text-gray-500 block mb-1">المسمى الدارج في مصر</span>
+                                    <p id="g3-ar-common" class="text-xl sm:text-2xl font-bold text-gold-dark"></p>
+                                </div>
+                            </div>
+                            <p id="g3-note" class="text-sm sm:text-base text-gray-600 font-medium leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="flex items-center justify-between gap-3 mt-8">
+                    <button onclick="prevItem(3)" id="g3-prev" class="px-5 py-3 rounded-2xl border border-gray-200 bg-white text-charcoal font-bold text-sm sm:text-base hover:border-gold hover:text-gold transition-colors inline-flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                        السابق
+                    </button>
+
+                    <button onclick="goHome()" class="px-5 py-3 rounded-2xl text-gray-500 font-bold text-sm hover:text-charcoal transition-colors">
+                        العودة للرئيسية
+                    </button>
+
+                    <button onclick="nextItem(3)" id="g3-next" class="px-5 py-3 rounded-2xl bg-charcoal text-white font-bold text-sm sm:text-base hover:bg-gold transition-colors inline-flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                        التالي
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t border-gray-100 py-5 text-center bg-white/80">
+        <p class="text-xs sm:text-sm text-gray-400 font-semibold">
+            احتفالية اليوم العالمي للغة العربية <span class="text-gold mx-1">•</span> Green Office - كلية طب الأسنان جامعة القاهرة <span class="text-gold mx-1">•</span> ٢٠٢٦
+        </p>
+    </footer>
+
+    <!-- Application Logic & Data -->
+    <script>
+        // ==========================================
+        // DATA: GAME 1 (Terminology Flashcards - 24 items)
+        // ==========================================
+        const game1Data = [
+            { en: "Dental Caries", ar: "تسوّس الأسنان", note: "نخر بسيط أو عميق في السن." },
+            { en: "Gingivitis", ar: "التهاب اللثة", note: "احمرار وتورم ونزيف خفيف عند الغسيل." },
+            { en: "Periodontitis", ar: "التهاب اللثة المتقدم", note: "تراجع اللثة وتآكل العظم حول السن." },
+            { en: "Root Canal Treatment", ar: "علاج العصب", note: "تنظيف وحشو جذور السن من الداخل." },
+            { en: "Scaling & Polishing", ar: "تنظيف الأسنان وتلميعها", note: "إزالة الجير والتصبغات." },
+            { en: "Dental Extraction", ar: "خلع السن أو الضرس", note: "إزالة السن عند تعذّر علاجه أو الحاجة لذلك." },
+            { en: "Impaction / Impacted Tooth", ar: "ضرس مدفون / مطمور", note: "مش قادر يطلع طبيعي." },
+            { en: "Crown", ar: "طربوش / تاج", note: "غطاء لحماية السن الضعيف أو المكسور." },
+            { en: "Bridge", ar: "جسر / كوبري", note: "تعويض سن مفقود بالاعتماد على الأسنان المجاورة." },
+            { en: "Denture", ar: "طقم أسنان", note: "متحرك، جزئي أو كامل." },
+            { en: "Dental Implant", ar: "زراعة أسنان", note: "تعويض جذر السن بمسمار معدني يركب عليه طربوش." },
+            { en: "Orthodontics", ar: "تقويم الأسنان", note: "تعديل وتنظيم صفة الأسنان." },
+            { en: "Filling / Restoration", ar: "حشو السن", note: "تجميلي أبيض أو عادي." },
+            { en: "Teeth Whitening / Bleaching", ar: "تبييض الأسنان", note: "تفتيح لون الأسنان وإزالة الاصفرار." },
+            { en: "Veneers", ar: "عدسات تجميلية", note: "قشور رقيقة تتلصق على وش الأسنان." },
+            { en: "Dental X-Ray", ar: "أشعة الأسنان", note: "لتصوير الجذور والعظم تحت اللثة." },
+            { en: "Local Anesthesia", ar: "بنج موضعي", note: "تخدير مكان السن عشان ما تحسش بألم." },
+            { en: "Enamel", ar: "مينا الأسنان", note: "الطبقة الخارجية الصلبة واللامعة للسن." },
+            { en: "Pulp", ar: "لب السن / العصب", note: "الجزء الداخلي اللي فيه الأعصاب والأوعية الدموية." },
+            { en: "Plaque", ar: "طبقة البلاك", note: "طبقة طرية من بقايا الأكل والبكتيريا بتتكون يومياً." },
+            { en: "Calculus / Tartar", ar: "الجير", note: "بلاك نشف وتحجر على الأسنان ولازم يتنضف عند الدكتور." },
+            { en: "Malocclusion", ar: "عدم انتظام عضة الأسنان", note: "سوء الإطباق." },
+            { en: "Deciduous Teeth", ar: "الأسنان اللبنية", note: "أسنان الأطفال المؤقتة." },
+            { en: "Wisdom Tooth", ar: "ضرس العقل", note: "آخر ضرس بيطلع في آخر الفك." }
+        ];
+
+        // ==========================================
+        // DATA: GAME 2 (Patient in Clinic Scenarios - 14 scenarios)
+        // ==========================================
+        const game2Data = [
+            {
+                en: "Irreversible Pulpitis",
+                ar: "التهاب عصب السن (غير قابل للرجوع)",
+                symptoms: "وجع جامد جداً بيزيد بالليل ومع الحاجات السخنة؛ العصب ملتهب ومش هيهدأ لوحده.",
+                procedure: "هنعمل علاج عصب عشان نوقف الألم وننضف السن ونحشيه ونحافظ عليه."
+            },
+            {
+                en: "Reversible Pulpitis / Deep Caries",
+                ar: "تسوّس عميق / التهاب عصب بسيط",
+                symptoms: "تسوّس قريب من العصب بيعمل وجع بسيط لحظي مع الساقع أو السكريات ويروح بسرعة.",
+                procedure: "هننضف التسوّس ونحط حشو عادي وطبقة حماية عشان السن يرتاح."
+            },
+            {
+                en: "Impacted Lower Wisdom Tooth (Pericoronitis)",
+                ar: "ضرس العقل المدفون والتهاب اللثة حوله",
+                symptoms: "ضرس العقل طالع نص طلعة أو نايم بالعرض واللثة فوقه ورمت والتهابت وبتوجع مع البلع.",
+                procedure: "هنعالج الالتهاب الأول بغسول ومضاد لو لزم، وبعدها هنشوف الأشعة ونقرر لو محتاج يتخلع جراحياً."
+            },
+            {
+                en: "Chronic Gingivitis (Bleeding Gums)",
+                ar: "التهاب اللثة المزمن ونزيف اللثة",
+                symptoms: "اللثة بتنزف مع غسيل الأسنان ووارمة شوية بسبب تراكم الجير تحتها.",
+                procedure: "هنعمل جلسة تنظيف جير وتلميع، وهتمشي على فرشة ناعمة ومعجون وغسول بسيط."
+            },
+            {
+                en: "Dentin Hypersensitivity",
+                ar: "حساسية الأسنان",
+                symptoms: "بتحس بلسعة سريعة مع الميه الساقعة أو الهواء لأن طبقة المينا اتآكلت أو اللثة تراجعت شوية.",
+                procedure: "هنستخدم معجون للحساسية وفرشة ناعمة، ولو السبب تسوس بسيط أو تآكل هنحط طبقة حماية أو حشو تجميلي."
+            },
+            {
+                en: "Fractured Anterior Tooth (Trauma)",
+                ar: "كسر في سن أمامي",
+                symptoms: "جزء من السن الأمامي اتكسر، بس لحسن الحظ العصب سليم (أو لو مكشوف هنعالجه).",
+                procedure: "هنعمل أشعة سريعة وبعدين نصلح الجزء المكسور بحشو تجميلي بلون السن الطبيعي."
+            },
+            {
+                en: "Dental Abscess",
+                ar: "خُراج الأسنان",
+                symptoms: "فيه ورم في اللثة أو الخد وألم مع العض بسبب التهاب وعفونة في طرف الجذر.",
+                procedure: "هنفتح نصرف الصديد ونبدأ علاج عصب (أو خلع لو السن ميئوس منه) مع علاج للالتهاب."
+            },
+            {
+                en: "Dry Socket (Alveolar Osteitis)",
+                ar: "التهاب مكان الخلع (السنخ الجاف)",
+                symptoms: "بعد الخلع الجلطة الدموية وقعت، فالمكان بقى مكشوف وبيوجع جامد بعد يومين أو ثلاثة.",
+                procedure: "هننضف مكان الخلع بهدوء ونحط ضمادة طبية مسكنة هتريح الألم بسرعة."
+            },
+            {
+                en: "Missing First Molar",
+                ar: "فقدان ضرس أساسي",
+                symptoms: "ضرس مهم اتخلع من فترة والأسنان اللي جنبه بدأت تميل وتتحرك في مكانه الفاضي.",
+                procedure: "الأفضل نعوضه عشان الأكل والعضة، يا إما بزراعة أو بجسر (كوبري) أو تركيبة."
+            },
+            {
+                en: "Bruxism (Teeth Grinding)",
+                ar: "الجزّ على الأسنان (الصرير)",
+                symptoms: "بتجزّ على أسنانك وأنت نايم وده عامل وجع في الفك وصداع الصبح وتآكل في الأسنان.",
+                procedure: "هنعملك واقي ليلي (Night Guard) شفاف تلبسه وأنت نايم يحمي أسنانك ويريح العضلات."
+            },
+            {
+                en: "Aphthous Ulcer (Canker Sore)",
+                ar: "قرحة الفم",
+                symptoms: "قرحة صغيرة بتحرقك جوه الخد أو الشفة، غالباً بتيجي من التوتر أو نقص فيتامين أو خبطة بسيطة، ومش معدية.",
+                procedure: "هتاخد جل مسكن موضعي وهتخف لوحدها خلال أسبوع لعشرة أيام."
+            },
+            {
+                en: "Xerostomia (Dry Mouth)",
+                ar: "جفاف الفم",
+                symptoms: "بتحس بنشفان في ريقك دايماً وده بيزود احتمال التسوّس وريحة الفم.",
+                procedure: "هنشرب ميه كتير، ممكن نستخدم لبان خالي من السكر، ولو بتاخد أدوية بتعمل جفاف هننسق مع الدكتور ونستخدم مرطب للفم."
+            },
+            {
+                en: "Rampant / Early Childhood Caries",
+                ar: "تسوّس أسنان الأطفال السريع (تسوس الرضاعة)",
+                symptoms: "أسنان الطفل اللبنية مسوّسة بسرعة بسبب الرضاعة بالليل أو السكريات الكتير من غير تنظيف.",
+                procedure: "هننضف ونحشي الأسنان اللي محتاجة عشان نحافظ على مكان الأسنان الدائمة، ونظبط روتين الغسيل."
+            },
+            {
+                en: "Orthodontic Consultation (Crowding)",
+                ar: "تزاحم الأسنان واستشارة تقويم",
+                symptoms: "الأسنان راكبة على بعضها ومزاحمة، وده بيصعّب تنظيفها وبيعمل تسوّس.",
+                procedure: "هنعمل أشعة ومقاسات ونبدأ تقويم عشان نرصّها بشكل سليم ومريح."
+            }
+        ];
+
+        // ==========================================
+        // DATA: GAME 3 (Common Diseases in Egypt - 20 diseases)
+        // ==========================================
+        const game3Data = [
+            { en: "Dental Caries", arFormal: "تسوّس الأسنان", arCommon: "\"السن مسوّس / فيه سوسة\"", note: "من أكثر مشاكل الأسنان انتشاراً في جميع الأعمار." },
+            { en: "Gingivitis", arFormal: "التهاب اللثة", arCommon: "\"اللثة بتنزف ووارمة\"", note: "يحدث غالباً بسبب تراكم البلاك والجير على الأسنان." },
+            { en: "Periodontitis", arFormal: "تراجع اللثة وتآكل العظم", arCommon: "\"الأسنان بتلخلخ / اللثة سايبة\"", note: "مرحلة متقدمة من إهمال التهاب اللثة وتحتاج تنظيفاً عميقاً ومتابعة." },
+            { en: "Dental Abscess", arFormal: "خُراج الأسنان", arCommon: "\"ورم وصديد تحت الضرس / خُراج\"", note: "يحتاج لتصريف الصديد وعلاج مصدر الالتهاب (عصب أو خلع)." },
+            { en: "Halitosis", arFormal: "رائحة الفم الكريهة", arCommon: "\"ريحة بوق مش كويسة\"", note: "تكون غالباً بسبب التهاب اللثة أو التسوس أو جفاف الفم." },
+            { en: "Bruxism", arFormal: "الجزّ على الأسنان (الصرير)", arCommon: "\"بيجزّ على سنانه وهو نايم\"", note: "عادة لا إرادية قد تسبب صداعاً وتآكلاً في سطح الأسنان." },
+            { en: "Aphthous Ulcer", arFormal: "قرح الفم", arCommon: "\"بُقّعة أو قرحة بتحرق في الخد أو الشفة\"", note: "غير معدية وتلتئم تلقائياً خلال أسبوع إلى عشرة أيام." },
+            { en: "Oral Thrush / Candidiasis", arFormal: "فطريات الفم", arCommon: "\"طبقة بيضاء على اللسان أو سقف البوق\"", note: "شائعة عند الرضع أو مرضى السكري أو بعد المضادات الحيوية." },
+            { en: "Xerostomia", arFormal: "جفاف الفم", arCommon: "\"ريقي ناشف على طول\"", note: "قلة اللعاب ترفع احتمالية الإصابة بالتسوس والتهابات الفم." },
+            { en: "Dentin Hypersensitivity", arFormal: "حساسية الأسنان", arCommon: "\"السن بيضرس أو بيلسع مع الساقع\"", note: "تحدث عند انكشاف طبقة العاج أو تراجع اللثة." },
+            { en: "TMJ Disorder", arFormal: "مشاكل مفصل الفك", arCommon: "\"الفك بيطقطق وبيوجعني لما أفتح\"", note: "يرتبط أحياناً بالتوتر والجز على الأسنان أو سوء الإطباق." },
+            { en: "Cold Sore / Herpes Labialis", arFormal: "حبوب الفم الفيروسية (الهربس)", arCommon: "\"حباية سخونية على الشفة\"", note: "بثور فيروسية تظهر حول الشفاه مع ارتفاع الحرارة أو الإجهاد." },
+            { en: "Impacted Wisdom Tooth", arFormal: "ضرس العقل المدفون", arCommon: "\"ضرس العقل محبوس ومش عارف يطلع\"", note: "يتم تقييم وضعه بالأشعة لتحديد ما إذا كان يحتاج خلعاً جراحياً." },
+            { en: "Enamel Erosion", arFormal: "تآكل طبقة المينا", arCommon: "\"الأسنان بتدوب أو بتبقى رفيعة\"", note: "ينتج غالباً عن كثرة المشروبات الغازية والأحماض." },
+            { en: "Fluorosis", arFormal: "تبقع الأسنان (بسبب زيادة الفلورايد)", arCommon: "\"بقع بيضاء أو صفراء ثابتة في الأسنان\"", note: "تحدث أثناء تكوّن الأسنان في الطفولة مع زيادة نسبة الفلورايد." },
+            { en: "Cellulitis (Dental Origin)", arFormal: "التهاب خلوي بالوجه", arCommon: "\"الوش كله ورم فجأة من ضرس\"", note: "حالة طارئة تحتاج تدخلاً طبياً سريعاً لعلاج العدوى." },
+            { en: "Mucocele", arFormal: "كيس لعابي صغير", arCommon: "\"حباية فيها ميه في الشفة من جوه\"", note: "ينتج عادة عن عضّ الشفة بالخطأ وانسداد قناة غدة لعابية صغيرة." },
+            { en: "Geographic Tongue", arFormal: "اللسان الجغرافي", arCommon: "\"بقع حمراء متغيرة الشكل على اللسان\"", note: "حالة حميدة وبسيطة وغير معدية رغم أنها قد تقلق المريض." },
+            { en: "Trismus", arFormal: "صعوبة فتح الفم", arCommon: "\"بوقي قافش ومش قادر أفتحه\"", note: "يحدث غالباً مع التهاب ضرس العقل أو التهابات العضلات حول الفك." },
+            { en: "Pulpitis", arFormal: "التهاب عصب السن", arCommon: "\"عصب الضرس مولّع ومسمّع في الودن\"", note: "يحتاج غالباً إلى علاج عصب لتخفيف الألم وحفظ السن." },
+            { en: "Diabetes Mellitus (DM)", arFormal: "مرض السكري", arCommon: "\"عندي السكر\"", note: "يؤثر على التئام الجروح وصحة اللثة، ويجب ضبطه قبل الجراحات والخلع." },
+            { en: "Hypertension (HTN)", arFormal: "ارتفاع ضغط الدم", arCommon: "\"عندي الضغط / الضغط عالي\"", note: "يجب قياس الضغط قبل التخدير الموضعي وتجنب الأدرينالين بتركيز عالٍ إذا كان غير منتظم." },
+            { en: "Coronary Artery Disease / Heart Disease", arFormal: "أمراض القلب والشرايين", arCommon: "\"عندي مشكلة في القلب / مركّب دعامات\"", note: "قد يحتاج المريض لموافقة طبيب القلب والتنسيق بخصوص أدوية السيولة." },
+            { en: "Bronchial Asthma", arFormal: "الربو الشعبي", arCommon: "\"عندي حساسية صدر / بستخدم بخاخة\"", note: "يجب التأكد من وجود البخاخة مع المريض وتجنب التوتر الزائد." },
+            { en: "Hepatitis C / B (HCV / HBV)", arFormal: "التهاب الكبد الفيروسي", arCommon: "\"فيروس سي أو بي\"", note: "تطبيق إجراءات مكافحة العدوى بدقة، ومراجعة حالة الكبد وسيولة الدم." },
+            { en: "Chronic Kidney Disease (CKD)", arFormal: "القصور الكلوي المزمن", arCommon: "\"مشكلة في الكلى / بغسل كلى\"", note: "يؤثر على جرعات المضادات الحيوية والمسكنات الموصوفة للمريض." },
+            { en: "Thyroid Disorder (Hyper/Hypothyroidism)", arFormal: "اضطرابات الغدة الدرقية", arCommon: "\"الغدة نشطة أو خاملة\"", note: "يهمنا معرفتها قبل استخدام البنج الذي يحتوي على أدرينالين." },
+            { en: "Anemia", arFormal: "فقر الدم", arCommon: "\"عندي أنيميا / هبوط\"", note: "قد يسبب شحوب اللثة والتهابات الفم وبطء التئام الجروح." },
+            { en: "Rheumatic Heart Disease / Fever", arFormal: "روماتيزم القلب / الحمى الروماتيزمية", arCommon: "\"حمى روماتيزمية على القلب أو الصمامات\"", note: "قد يحتاج المريض أحياناً لمضاد حيوي وقائي قبل الإجراءات المدمية." },
+            { en: "Epilepsy / Seizure Disorder", arFormal: "الصرع / نوبات التشنج", arCommon: "\"عندي كهرباء زيادة / تشنجات\"", note: "يجب معرفة آخر نوبة وأدوية المريض، وتوفير بيئة هادئة في العيادة." },
+            { en: "Bleeding Disorder / Anticoagulants", arFormal: "اضطرابات التجلط / أدوية السيولة", arCommon: "\"باخد دوا سيولة / دمي مبيتجلطش بسرعة\"", note: "مهم جداً قبل الخلع أو الجراحة لتفادي النزيف." },
+            { en: "Osteoporosis", arFormal: "هشاشة العظام", arCommon: "\"عندي هشاشة في العظم\"", note: "بعض أدوية الهشاشة قد تؤثر على التئام عظم الفك بعد الخلع أو الزراعة." }
+        ];
+
+        // ==========================================
+        // STATE MANAGEMENT
+        // ==========================================
+        let currentIdx = { 1: 0, 2: 0, 3: 0 };
+        let timerInterval = null;
+        let timeLeft = 45;
+        let isTimerRunning = false;
+
+        // Helper functions to save/load last visited card index
+        function saveProgress(gameNum, idx) {
+            try {
+                localStorage.setItem(`fasi7a_last_idx_${gameNum}`, idx);
+            } catch (e) {
+                // Ignore storage errors (e.g., private browsing restrictions)
+            }
+        }
+
+        function getNextStartIndex(gameNum) {
+            const total = gameNum === 1 ? game1Data.length : gameNum === 2 ? game2Data.length : game3Data.length;
+            try {
+                const saved = localStorage.getItem(`fasi7a_last_idx_${gameNum}`);
+                if (saved === null) return 0;
+                const parsed = parseInt(saved, 10);
+                if (isNaN(parsed)) return 0;
+                return (parsed + 1) % total;
+            } catch (e) {
+                return 0;
+            }
+        }
+
+        // ==========================================
+        // NAVIGATION
+        // ==========================================
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById(screenId);
+            if (target) target.classList.add('active');
+
+            const topHomeBtn = document.getElementById('top-home-btn');
+            if (screenId === 'home-screen') {
+                topHomeBtn.classList.add('hidden');
+                topHomeBtn.classList.remove('inline-flex');
+            } else {
+                topHomeBtn.classList.remove('hidden');
+                topHomeBtn.classList.add('inline-flex');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            stopTimer();
+            showScreen('home-screen');
+        }
+
+        function startGame(gameNum) {
+            currentIdx[gameNum] = getNextStartIndex(gameNum);
+            showScreen(`game${gameNum}-screen`);
+            renderGameItem(gameNum);
+        }
+
+        // ==========================================
+        // RENDERING ITEMS
+        // ==========================================
+        function renderGameItem(gameNum) {
+            const idx = currentIdx[gameNum];
+            saveProgress(gameNum, idx);
+            
+            // Hide answer box smoothly before updating
+            const answerBox = document.getElementById(`g${gameNum}-answer`);
+            const revealBtn = document.getElementById(`g${gameNum}-reveal-btn`);
+            answerBox.classList.remove('open');
+            revealBtn.classList.remove('hidden');
+
+            if (gameNum === 1) {
+                const item = game1Data[idx];
+                document.getElementById('g1-en').textContent = item.en;
+                document.getElementById('g1-ar').textContent = item.ar;
+                document.getElementById('g1-note').textContent = item.note;
+                document.getElementById('g1-progress').textContent = `${idx + 1} / ${game1Data.length}`;
+                document.getElementById('g1-progress-bar').style.width = `${((idx + 1) / game1Data.length) * 100}%`;
+                document.getElementById('g1-prev').disabled = idx === 0;
+                document.getElementById('g1-next').disabled = idx === game1Data.length - 1;
+            }
+            else if (gameNum === 2) {
+                const item = game2Data[idx];
+                document.getElementById('g2-en').textContent = item.en;
+                document.getElementById('g2-ar-title').textContent = item.ar;
+                document.getElementById('g2-symptoms').textContent = item.symptoms;
+                document.getElementById('g2-procedure').textContent = item.procedure;
+                document.getElementById('g2-progress').textContent = `${idx + 1} / ${game2Data.length}`;
+                document.getElementById('g2-progress-bar').style.width = `${((idx + 1) / game2Data.length) * 100}%`;
+                document.getElementById('g2-prev').disabled = idx === 0;
+                document.getElementById('g2-next').disabled = idx === game2Data.length - 1;
+                resetTimer();
+                toggleTimer(); // Auto-start countdown timer for the new card
+            } 
+            else if (gameNum === 3) {
+                const item = game3Data[idx];
+                document.getElementById('g3-en').textContent = item.en;
+                document.getElementById('g3-ar-formal').textContent = item.arFormal;
+                document.getElementById('g3-ar-common').textContent = item.arCommon;
+                document.getElementById('g3-note').textContent = item.note;
+                document.getElementById('g3-progress').textContent = `${idx + 1} / ${game3Data.length}`;
+                document.getElementById('g3-progress-bar').style.width = `${((idx + 1) / game3Data.length) * 100}%`;
+                document.getElementById('g3-prev').disabled = idx === 0;
+                document.getElementById('g3-next').disabled = idx === game3Data.length - 1;
+            }
+        }
+
+        function revealAnswer(gameNum) {
+            const answerBox = document.getElementById(`g${gameNum}-answer`);
+            const revealBtn = document.getElementById(`g${gameNum}-reveal-btn`);
+            answerBox.classList.add('open');
+            revealBtn.classList.add('hidden');
+            if (gameNum === 2) {
+                stopTimer();
+            }
+        }
+
+        function nextItem(gameNum) {
+            const total = gameNum === 1 ? game1Data.length : gameNum === 2 ? game2Data.length : game3Data.length;
+            if (currentIdx[gameNum] < total - 1) {
+                currentIdx[gameNum]++;
+                renderGameItem(gameNum);
+            }
+        }
+
+        function prevItem(gameNum) {
+            if (currentIdx[gameNum] > 0) {
+                currentIdx[gameNum]--;
+                renderGameItem(gameNum);
+            }
+        }
+
+        // ==========================================
+        // TIMER (GAME 2)
+        // ==========================================
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+            const secs = String(timeLeft % 60).padStart(2, '0');
+            const display = document.getElementById('timer-display');
+            if (display) {
+                display.textContent = `${mins}:${secs}`;
+                if (timeLeft <= 10 && timeLeft > 0) {
+                    display.classList.add('text-red-600');
+                    display.classList.remove('text-charcoal');
+                } else {
+                    display.classList.remove('text-red-600');
+                    display.classList.add('text-charcoal');
+                }
+            }
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('timer-toggle-btn');
+            if (isTimerRunning) {
+                stopTimer();
+            } else {
+                if (timeLeft <= 0) timeLeft = 45;
+                isTimerRunning = true;
+                if (btn) btn.textContent = 'إيقاف مؤقت';
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    updateTimerDisplay();
+                    if (timeLeft <= 0) {
+                        stopTimer();
+                    }
+                }, 1000);
+            }
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            isTimerRunning = false;
+            const btn = document.getElementById('timer-toggle-btn');
+            if (btn) btn.textContent = 'ابدأ المؤقت';
+        }
+
+        function resetTimer() {
+            stopTimer();
+            timeLeft = 45;
+            updateTimerDisplay();
+        }
+    </script>
+</body>
+</html>
